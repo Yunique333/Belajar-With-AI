@@ -1,1 +1,1 @@
-# Belajar-With-AI
+# Belajar dengan memanfaatkan AI
