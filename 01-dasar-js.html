@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar JS - Dasar</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: var(--primary); margin-bottom: 0.5rem; }
+        p { opacity: 0.8; margin-bottom: 1.5rem; }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+        }
+        button:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+        }
+        #output {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Halo! 👋</h1>
+        <p>Mari kita mulai belajar JavaScript. Klik tombol di bawah ini untuk melihat keajaiban!</p>
+        
+        <button id="btnKlik">Klik Saya!</button>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // 1. Variabel
+        let nama = "Calon Developer";
+        let klik = 0;
+
+        // 2. Fungsi (Function)
+        function updateTampilan() {
+            const outputDiv = document.getElementById('output');
+            klik = klik + 1;
+            
+            // 3. Logika Sederhana
+            outputDiv.innerText = `Kamu sudah klik ${klik} kali, sangat hebat kamu ${nama}!`;
+            
+            // Efek warna acak
+            const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b'];
+            outputDiv.style.color = colors[klik % colors.length];
+        }
+
+        // 4. Event Listener (Menangkap klik tombol)
+        document.getElementById('btnKlik').addEventListener('click', updateTampilan);
+    </script>
+</body>
+</html>

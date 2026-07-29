@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar JS - Modern (ES6)</title>
+    <style>
+        :root {
+            --accent: #10b981;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--accent);
+        }
+        h1 { color: var(--accent); }
+        code {
+            background: #334155;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Modern (ES6+)</h1>
+        <p>Sebelum masuk ke React, kamu harus kenal fitur-fitur ini:</p>
+
+        <div class="card">
+            <h3>1. Arrow Functions</h3>
+            <p>Cara lebih singkat menulis fungsi. Cek konsol browser (F12)!</p>
+        </div>
+
+        <div class="card">
+            <h3>2. Template Literals</h3>
+            <p>Menggunakan backtick <code>`</code> untuk menggabungkan teks dan variabel dengan <code>${}</code>.</p>
+        </div>
+
+        <div class="card">
+            <h3>3. Destructuring</h3>
+            <p>Mengambil data dari Objek atau Array dengan sangat cepat.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Arrow Function
+        const sapa = (nama) => console.log(`Halo, ${nama}! Ini dari Arrow Function.`);
+        sapa("Sobat Belajar");
+
+        // 2. Destructuring & Template Literals
+        const user = {
+            id: 1,
+            username: "agoy",
+            role: "Pelajar"
+        };
+
+        // Cara modern ambil data
+        const { username, role } = user;
+        console.log(`User: ${username} adalah seorang ${role}`);
+
+        // 3. Map (Sangat sering di React)
+        const angka = [1, 2, 3];
+        const kaliDua = angka.map(n => n * 2);
+        console.log("Array asli:", angka);
+        console.log("Array setelah di-map (x2):", kaliDua);
+    </script>
+</body>
+</html>
